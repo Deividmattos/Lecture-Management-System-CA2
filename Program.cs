@@ -347,3 +347,137 @@ namespace CA2_College_Lecture_Management_System.Services
         }
     }
 }
+
+// ===== LectureManager.Delete.cs =====
+namespace CA2_College_Lecture_Management_System.Services
+{
+    public partial class LectureManager
+    {
+        // DELETE
+        private void DeleteSubject()
+        {
+            Console.Clear();
+            Console.WriteLine("--------------- DELETE LECTURE SUBJECT ---------------");
+
+            string code = ReadRequiredText("Enter subject code to delete: ");
+            LectureSubject? subject = FindSubject(code);
+
+            if (subject is null)
+            {
+                ShowMessage("Lecture subject not found.");
+                return;
+            }
+
+            DisplaySubject(subject);
+
+            Console.Write("\nAre you sure you want to delete this subject? (Y/N): ");
+            string confirmation = Console.ReadLine()?.Trim().ToUpperInvariant() ?? "";
+
+            if (confirmation == "Y")
+            {
+                subjects.Remove(subject);
+                LectureSubject.SetSubjectCount(subjects.Count);
+
+                SaveSubjects();
+
+                Console.WriteLine("\nSubject deleted successfully.");
+            }
+            else
+            {
+                Console.WriteLine("\nDeletion cancelled.");
+            }
+
+            Pause();
+        }
+    }
+}
+
+// ===== LectureManager.Helpers.cs =====
+namespace CA2_College_Lecture_Management_System.Services
+{
+    public partial class LectureManager
+    {
+        // Find a subject using its code (case-insensitive).
+        private LectureSubject? FindSubject(string code)
+        {
+            return subjects.FirstOrDefault(subject =>
+                subject.SubjectCode.Equals(
+                    code.Trim(),
+                    StringComparison.OrdinalIgnoreCase));
+        }
+
+        // Read a required text value.
+        private static string ReadRequiredText(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string value = Console.ReadLine()?.Trim() ?? "";
+
+                if (!string.IsNullOrWhiteSpace(value))
+                    return value;
+
+                Console.WriteLine("This field is required. Please try again.");
+            }
+        }
+
+        // Read a positive whole number.
+        private static int ReadPositiveInteger(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine()?.Trim() ?? "";
+
+                if (int.TryParse(input, out int number) && number > 0)
+                    return number;
+
+                Console.WriteLine("Please enter a valid positive whole number.");
+            }
+        }
+
+        // Ask the user to select a lecture subject type.
+        private static string ReadSubjectType()
+        {
+            while (true)
+            {
+                Console.WriteLine("\nSelect lecture subject type:");
+                Console.WriteLine("1. Programming");
+                Console.WriteLine("2. Database");
+                Console.WriteLine("3. Networking");
+                Console.Write("Choose an option (1-3): ");
+
+                string choice = Console.ReadLine()?.Trim() ?? "";
+
+                if (choice == "1" || choice == "2" || choice == "3")
+                    return choice;
+
+                Console.WriteLine("Invalid selection. Please choose 1, 2 or 3.");
+            }
+        }
+
+        // Display the details of one lecture subject.
+        private static void DisplaySubject(LectureSubject subject)
+        {
+            Console.WriteLine($"Subject type: {subject.GetSubjectType()}");
+            Console.WriteLine($"Subject code: {subject.SubjectCode}");
+            Console.WriteLine($"Subject name: {subject.SubjectName}");
+            Console.WriteLine($"Lecturer: {subject.LecturerName}");
+            Console.WriteLine($"Lecture hours: {subject.LectureHours}");
+            Console.WriteLine($"Description: {subject.GetDescription()}");
+        }
+
+        // Display a message and wait for the user.
+        private static void ShowMessage(string message)
+        {
+            Console.WriteLine($"\n{message}");
+            Pause();
+        }
+
+        private static void Pause()
+        {
+            Console.WriteLine("\nPress ENTER to continue...");
+            Console.ReadLine();
+        }
+    }
+}
