@@ -481,3 +481,55 @@ namespace CA2_College_Lecture_Management_System.Services
         }
     }
 }
+// ===== LectureManager.Save.cs =====
+namespace CA2_College_Lecture_Management_System.Services
+{
+    public partial class LectureManager
+    {
+        // Save all lecture subjects to a JSON file.
+        private void SaveSubjects()
+        {
+            try
+            {
+                // Convert lecture subjects into data objects.
+                List<LectureSubjectData> data = subjects.Select(subject =>
+                    new LectureSubjectData
+                    {
+                        Type = subject.GetSubjectType(),
+                        SubjectCode = subject.SubjectCode,
+                        SubjectName = subject.SubjectName,
+                        LecturerName = subject.LecturerName,
+                        LectureHours = subject.LectureHours
+                    }).ToList();
+
+                // Convert the data into formatted JSON.
+                string json = JsonSerializer.Serialize(
+                    data,
+                    new JsonSerializerOptions
+                    {
+                        WriteIndented = true
+                    });
+
+                // Create or update the JSON file.
+                File.WriteAllText(DataFile, json);
+
+                Console.WriteLine("Data saved successfully.");
+            }
+            catch (UnauthorizedAccessException)
+            {
+                Console.WriteLine(
+                    "Error: Permission denied when saving data.");
+            }
+            catch (IOException ex)
+            {
+                Console.WriteLine(
+                    $"Error saving the file: {ex.Message}");
+            }
+            catch (JsonException ex)
+            {
+                Console.WriteLine(
+                    $"Error converting data to JSON: {ex.Message}");
+            }
+        }
+    }
+}
