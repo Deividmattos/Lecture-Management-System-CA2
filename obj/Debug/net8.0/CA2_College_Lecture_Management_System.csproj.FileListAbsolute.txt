@@ -1,0 +1,15 @@
+/Users/deividdemattossilva/Lecture-Management-System-CA2/bin/Debug/net8.0/CA2_College_Lecture_Management_System
+/Users/deividdemattossilva/Lecture-Management-System-CA2/bin/Debug/net8.0/CA2_College_Lecture_Management_System.deps.json
+/Users/deividdemattossilva/Lecture-Management-System-CA2/bin/Debug/net8.0/CA2_College_Lecture_Management_System.runtimeconfig.json
+/Users/deividdemattossilva/Lecture-Management-System-CA2/bin/Debug/net8.0/CA2_College_Lecture_Management_System.dll
+/Users/deividdemattossilva/Lecture-Management-System-CA2/bin/Debug/net8.0/CA2_College_Lecture_Management_System.pdb
+/Users/deividdemattossilva/Lecture-Management-System-CA2/obj/Debug/net8.0/CA2_College_Lecture_Management_System.GeneratedMSBuildEditorConfig.editorconfig
+/Users/deividdemattossilva/Lecture-Management-System-CA2/obj/Debug/net8.0/CA2_College_Lecture_Management_System.AssemblyInfoInputs.cache
+/Users/deividdemattossilva/Lecture-Management-System-CA2/obj/Debug/net8.0/CA2_College_Lecture_Management_System.AssemblyInfo.cs
+/Users/deividdemattossilva/Lecture-Management-System-CA2/obj/Debug/net8.0/CA2_College_Lecture_Management_System.csproj.CoreCompileInputs.cache
+/Users/deividdemattossilva/Lecture-Management-System-CA2/obj/Debug/net8.0/CA2_College_Lecture_Management_System.sourcelink.json
+/Users/deividdemattossilva/Lecture-Management-System-CA2/obj/Debug/net8.0/CA2_College_Lecture_Management_System.dll
+/Users/deividdemattossilva/Lecture-Management-System-CA2/obj/Debug/net8.0/refint/CA2_College_Lecture_Management_System.dll
+/Users/deividdemattossilva/Lecture-Management-System-CA2/obj/Debug/net8.0/CA2_College_Lecture_Management_System.pdb
+/Users/deividdemattossilva/Lecture-Management-System-CA2/obj/Debug/net8.0/CA2_College_Lecture_Management_System.genruntimeconfig.cache
+/Users/deividdemattossilva/Lecture-Management-System-CA2/obj/Debug/net8.0/ref/CA2_College_Lecture_Management_System.dll
