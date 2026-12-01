@@ -533,3 +533,103 @@ namespace CA2_College_Lecture_Management_System.Services
         }
     }
 }
+// ===== LectureManager.Load.cs =====
+namespace CA2_College_Lecture_Management_System.Services
+{
+    public partial class LectureManager
+    {
+        // Load lecture subjects from the JSON file.
+        private void LoadSubjects()
+        {
+            if (!File.Exists(DataFile))
+            {
+                subjects.Clear();
+                LectureSubject.SetSubjectCount(0);
+
+                Console.WriteLine("No previous data found. Starting with an empty list.");
+                return;
+            }
+
+            try
+            {
+                string json = File.ReadAllText(DataFile);
+
+                List<LectureSubjectData> data =
+                    JsonSerializer.Deserialize<List<LectureSubjectData>>(json)
+                    ?? new List<LectureSubjectData>();
+
+                subjects.Clear();
+
+                foreach (LectureSubjectData item in data)
+                {
+                    if (string.IsNullOrWhiteSpace(item.SubjectCode) ||
+                        string.IsNullOrWhiteSpace(item.SubjectName) ||
+                        string.IsNullOrWhiteSpace(item.LecturerName) ||
+                        item.LectureHours <= 0)
+                    {
+                        continue;
+                    }
+
+                    if (FindSubject(item.SubjectCode) != null)
+                    {
+                        continue;
+                    }
+
+                    LectureSubject? subject = item.Type switch
+                    {
+                        "Programming" => new ProgrammingLecture(
+                            item.SubjectCode, item.SubjectName,
+                            item.LecturerName, item.LectureHours),
+
+                        "Database" => new DatabaseLecture(
+                            item.SubjectCode, item.SubjectName,
+                            item.LecturerName, item.LectureHours),
+
+                        "Networking" => new NetworkingLecture(
+                            item.SubjectCode, item.SubjectName,
+                            item.LecturerName, item.LectureHours),
+
+                        _ => null
+                    };
+
+                    if (subject != null)
+                    {
+                        subjects.Add(subject);
+                    }
+                }
+
+                LectureSubject.SetSubjectCount(subjects.Count);
+
+                Console.WriteLine(
+                    $"{subjects.Count} subject(s) loaded successfully.");
+            }
+            catch (JsonException)
+            {
+                subjects.Clear();
+                LectureSubject.SetSubjectCount(0);
+
+                Console.WriteLine("Error: The data file contains invalid JSON.");
+            }
+            catch (UnauthorizedAccessException)
+            {
+                Console.WriteLine("Error: Permission denied when reading the data file.");
+            }
+            catch (IOException ex)
+            {
+                Console.WriteLine($"Error reading the data file: {ex.Message}");
+            }
+        }
+    }
+}
+namespace CA2_College_Lecture_Management_System
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            LectureManager manager = new LectureManager();
+
+            manager.Run();
+        }
+    }
+}
