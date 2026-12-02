@@ -2,15 +2,8 @@
   {
     "Type": "Programming",
     "SubjectCode": "Prog101",
-    "SubjectName": "Introduction to Programming",
+    "SubjectName": "Introduction to Programming and C#",
     "LecturerName": "John Smith",
-    "LectureHours": 40
-  },
-  {
-    "Type": "Database",
-    "SubjectCode": "DB101",
-    "SubjectName": "Database Systems",
-    "LecturerName": "Deivid Mattos",
-    "LectureHours": 32
+    "LectureHours": 45
   }
 ]
