@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CA2_College_Lecture_Management_System")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+69691d24889fb1501ab252b9c1e59f3d679fad90")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f0aedf17f0d35619e7557130096a7ced426bb8f7")]
 [assembly: System.Reflection.AssemblyProductAttribute("CA2_College_Lecture_Management_System")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CA2_College_Lecture_Management_System")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
